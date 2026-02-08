@@ -481,6 +481,16 @@ abstract class _PlayerController with Store {
     var pp = mediaPlayer!.platform as NativePlayer;
     await pp.waitForPlayerInitialization;
     await pp.waitForVideoControllerInitializationIfAttached;
+
+    if (Platform.isLinux) {
+      if (type != 1) {
+        KazumiLogger().i('Player: set fbo-format to rgba16f for Linux Anime4K');
+        await pp.setProperty("fbo-format", "rgba16f");
+      } else {
+        await pp.setProperty("fbo-format", "auto");
+      }
+    }
+
     if (type == 2) {
       await pp.command([
         'change-list',
